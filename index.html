@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Aéroport</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Joanita Aire </h1>
+            <p>Gérez vos vols, avions, passagers et réservations en toute sécurité</p>
+        </header>
+
+        <!-- Navigation par onglets -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('vols')"> Vols</button>
+            <button class="tab-btn" onclick="showTab('avions')">Avions</button>
+            <button class="tab-btn" onclick="showTab('passagers')">Passagers</button>
+            <button class="tab-btn" onclick="showTab('reservations')"> Réservations</button>
+        </div>
+
+        <!-- SECTION VOLS -->
+        <div id="tab-vols" class="tab-content active">
+            <h2> Gestion des Vols</h2>
+            
+            <div class="form-section">
+                <h3> Nouveau vol</h3>
+                <input type="hidden" id="volId">
+                <div class="form-group">
+                    <input type="text" id="volNumero" placeholder="Numéro de vol (ex: AF123)">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="volDepart" placeholder="Ville de départ">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="volArrivee" placeholder="Ville d'arrivée">
+                </div>
+                <div class="form-group">
+                    <input type="datetime-local" id="volDateDepart">
+                </div>
+                <div class="form-group">
+                    <input type="datetime-local" id="volDateArrivee">
+                </div>
+                <div class="form-group">
+                    <select id="volAvionId">
+                        <option value="">Sélectionner un avion</option>
+                    </select>
+                </div>
+                <button onclick="saveVol()" class="btn-save"> Enregistrer</button>
+            </div>
+
+            <div class="list-section">
+                <h3> Liste des vols</h3>
+                <div id="volsList" class="cards-list"></div>
+            </div>
+        </div>
+
+        <!-- SECTION AVIONS -->
+        <div id="tab-avions" class="tab-content">
+            <h2>Gestion des Avions</h2>
+            
+            <div class="form-section">
+                <h3> Nouvel avion</h3>
+                <input type="hidden" id="avionId">
+                <div class="form-group">
+                    <input type="text" id="avionImmat" placeholder="Immatriculation (ex: F-ABCD)">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="avionModele" placeholder="Modèle (ex: Boeing 737)">
+                </div>
+                <div class="form-group">
+                    <input type="number" id="avionCapacite" placeholder="Capacité (nombre de places)">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="avionCompagnie" placeholder="Compagnie aérienne">
+                </div>
+                <button onclick="saveAvion()" class="btn-save"> Enregistrer</button>
+            </div>
+
+            <div class="list-section">
+                <h3> Liste des avions</h3>
+                <div id="avionsList" class="cards-list"></div>
+            </div>
+        </div>
+
+        <!-- SECTION PASSAGERS -->
+        <div id="tab-passagers" class="tab-content">
+            <h2> Gestion des Passagers</h2>
+            
+            <div class="form-section">
+                <h3> Nouveau passager</h3>
+                <input type="hidden" id="passagerId">
+                <div class="form-group">
+                    <input type="text" id="passagerNom" placeholder="Nom complet">
+                </div>
+                <div class="form-group">
+                    <input type="email" id="passagerEmail" placeholder="Email">
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="passagerTelephone" placeholder="Téléphone">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="passagerPassport" placeholder="Numéro de passeport">
+                </div>
+                <button onclick="savePassager()" class="btn-save">Enregistrer</button>
+            </div>
+
+            <div class="list-section">
+                <h3> Liste des passagers</h3>
+                <div id="passagersList" class="cards-list"></div>
+            </div>
+        </div>
+
+        <!-- SECTION RESERVATIONS -->
+        <div id="tab-reservations" class="tab-content">
+            <h2> Gestion des Réservations</h2>
+            
+            <div class="form-section">
+                <h3> Nouvelle réservation</h3>
+                <input type="hidden" id="reservationId">
+                <div class="form-group">
+                    <select id="reservationVolId" placeholder="Sélectionner un vol"></select>
+                </div>
+                <div class="form-group">
+                    <select id="reservationPassagerId" placeholder="Sélectionner un passager"></select>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="reservationClasse" placeholder="Classe (Economique/Business/Première)">
+                </div>
+                <div class="form-group">
+                    <input type="number" id="reservationSiege" placeholder="Numéro de siège">
+                </div>
+                <button onclick="saveReservation()" class="btn-save">Enregistrer</button>
+            </div>
+
+            <div class="list-section">
+                <h3>Nous vous réservons le meilleur en toute sécurité</h3>
+                <div id="reservationsList" class="cards-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

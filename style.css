@@ -1,0 +1,244 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #c21818 0%, #e91e51 50%, #dd2535 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    background: #fff0f5;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(194, 24, 91, 0.25);
+    overflow: hidden;
+    padding: 30px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #100106;
+    background: linear-gradient(135deg, #20050e, #fff0f5);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+header h1 {
+    color: #18010d;
+    font-size: 2.4em;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #ad1457;
+    font-size: 15px;
+}
+
+/* Onglets */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    border-bottom: 2px solid #f8bbd0;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 11px 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ad1457;
+    transition: all 0.25s;
+    border-radius: 8px 8px 0 0;
+}
+
+.tab-btn:hover {
+    background: #fce4ec;
+    color: #880e4f;
+}
+
+.tab-btn.active {
+    color: #880e4f;
+    background: #fce4ec;
+    border-bottom: 3px solid #050103;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Titres de section */
+.tab-content h2 {
+    color: #880e4f;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    padding-left: 4px;
+    border-left: 4px solid #e91e8c;
+}
+
+/* Formulaires */
+.form-section {
+    background: #fff;
+    border: 1px solid #f8bbd0;
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 10px rgba(233, 30, 140, 0.07);
+}
+
+.form-section h3 {
+    color: #c2185b;
+    margin-bottom: 18px;
+    font-size: 1.05em;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #f8bbd0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff8fb;
+    color: #333;
+    transition: all 0.25s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #e91e8c;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(233, 30, 140, 0.1);
+}
+
+/* Bouton enregistrer */
+.btn-save {
+    background: linear-gradient(135deg, #c2185b, #e91e8c);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    width: 100%;
+    transition: all 0.25s;
+    letter-spacing: 0.3px;
+}
+
+.btn-save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(194, 24, 91, 0.35);
+}
+
+/* Section liste */
+.list-section h3 {
+    color: #880e4f;
+    margin-bottom: 6px;
+    font-size: 1.05em;
+}
+
+/* Grille de cartes */
+.cards-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 16px;
+}
+
+/* Carte */
+.card {
+    background: #fff;
+    border: 1.5px solid #f8bbd0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 8px rgba(194, 24, 91, 0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(194, 24, 91, 0.15);
+    border-color: #f48fb1;
+}
+
+.card h4 {
+    color: #880e4f;
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.card p {
+    color: #666;
+    margin: 5px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+/* Actions carte */
+.card-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 8px;
+}
+
+.btn-edit {
+    background: #fff3e0;
+    color: #e65100;
+    border: 1px solid #ffcc80;
+    padding: 6px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.btn-edit:hover {
+    background: #ffe0b2;
+}
+
+.btn-delete {
+    background: #fce4ec;
+    color: #c62828;
+    border: 1px solid #f48fb1;
+    padding: 6px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.btn-delete:hover {
+    background: #f8bbd0;
+}
